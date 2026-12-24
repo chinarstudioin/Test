@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Musa's Real Estate — The Sovereign Tower | Interactive 3D Residence</title>
+    <meta
+      name="description"
+      content="Explore Musa's Real Estate Sovereign Tower in photoreal 3D: Golden Hour & Twilight architectural views, drone flight transitions, interactive cutaway floorplan with detachable roof, and curved 112° residence tours."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <script type="module" crossorigin src="./assets/index-BlqtBJ2j.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CoTBR9g3.css">
+  </head>
+  <body>
+    <div id="app" class="app-shell">
+      <!-- Subtle Editorial Loader -->
+      <div id="loader" class="loader-overlay" aria-live="polite">
+        <div class="loader-inner">
+          <div class="loader-monogram">M</div>
+          <p class="loader-brand">MUSA'S REAL ESTATE</p>
+          <div class="loader-bar"><span id="loader-progress"></span></div>
+          <p id="loader-status" class="loader-status">Preparing Sovereign Tower…</p>
+        </div>
+      </div>
+
+      <!-- Fixed Minimal Top Navigation -->
+      <header id="top-nav" class="top-nav">
+        <button id="brand-home-btn" class="brand-mark" type="button" aria-label="Return to Tower view">
+          <span class="brand-monogram">M</span>
+          <span class="brand-copy">
+            <strong>Musa's</strong>
+            <small>REAL ESTATE</small>
+          </span>
+        </button>
+
+        <nav class="view-switcher" aria-label="Architectural views">
+          <button type="button" class="nav-tab is-active" data-view="tower" id="tab-tower">
+            Tower
+          </button>
+          <button type="button" class="nav-tab" data-view="arrival" id="tab-arrival">
+            Arrival
+          </button>
+          <button type="button" class="nav-tab" data-view="cutaway" id="tab-cutaway">
+            Cutaway 45°
+          </button>
+          <button type="button" class="nav-tab" data-view="floorplan" id="tab-floorplan">
+            Floorplan 90°
+          </button>
+          <button type="button" class="nav-tab" data-view="model3d" id="tab-model3d">
+            3D Orbit
+          </button>
+        </nav>
+
+        <div class="nav-actions">
+          <button id="btn-book-viewing" class="cta-btn" type="button">
+            Private Viewing
+          </button>
+        </div>
+      </header>
+
+      <!-- Fullscreen Editorial Viewport -->
+      <main id="viewport" class="viewport">
+        <!-- Pixel-locked 16:9 Architectural Frame (Dual-Buffer + Ghost-Free Drone Stage + Hotspots) -->
+        <section id="still-stage" class="still-stage" aria-label="Interactive architectural view">
+          <div id="frame-16-9" class="frame-16-9">
+            <!-- Dual-buffer crossfade layers (each contains matched Day + Night pair) -->
+            <div id="buffer-a" class="img-buffer is-visible">
+              <img id="buf-a-day" class="stage-img stage-day" alt="" draggable="false" />
+              <img id="buf-a-night" class="stage-img stage-night" alt="" draggable="false" />
+            </div>
+            <div id="buffer-b" class="img-buffer">
+              <img id="buf-b-day" class="stage-img stage-day" alt="" draggable="false" />
+              <img id="buf-b-night" class="stage-img stage-night" alt="" draggable="false" />
+            </div>
+
+            <!-- Subtle radial atmospheric vignette for luxury editorial legibility -->
+            <div class="stage-vignette" aria-hidden="true"></div>
+
+            <!-- Ghost-free bidirectional drone transition video layer -->
+            <video
+              id="drone-video"
+              class="drone-video"
+              muted
+              playsinline
+              preload="auto"
+              aria-hidden="true"
+            ></video>
+
+            <!-- Pixel-locked 16:9 Hotspot Pins Layer -->
+            <div id="hotspot-layer" class="hotspot-layer" aria-label="Interactive pins"></div>
+
+            <!-- Editorial Floor / Room Hover Card -->
+            <div id="hover-card" class="hover-card" role="tooltip" aria-hidden="true">
+              <p id="hc-eyebrow" class="hc-eyebrow"></p>
+              <h3 id="hc-title" class="hc-title"></h3>
+              <div id="hc-meta" class="hc-meta"></div>
+              <p id="hc-action" class="hc-action"></p>
+            </div>
+          </div>
+
+          <!-- Corner Editorial Caption -->
+          <div id="scene-caption" class="scene-caption">
+            <p id="caption-eyebrow" class="caption-eyebrow">SIGNATURE RESIDENCES · COASTAL ENCLAVE</p>
+            <h1 id="caption-title" class="caption-title">The Sovereign Tower</h1>
+            <p id="caption-sub" class="caption-sub">
+              Six bespoke travertine &amp; bronze tiers crowned by an 8,940 sq ft sky penthouse.
+            </p>
+          </div>
+
+          <!-- Return / Flight Cue Button (shown contextually on Arrival / Cutaway / Floorplan) -->
+          <button id="flight-return-btn" class="flight-return-btn" type="button" hidden>
+            <span class="arrow">←</span>
+            <span id="flight-return-label">Ascend to Tower</span>
+          </button>
+
+          <!-- Flight Progress Indicator -->
+          <div id="flight-hud" class="flight-hud" aria-hidden="true">
+            <span class="flight-dot"></span>
+            <span id="flight-label">Drone Flight · Tower → Penthouse</span>
+          </div>
+        </section>
+
+        <!-- Three.js Interactive GLB Orbit + Roof-Lift Stage -->
+        <section id="model3d-stage" class="model3d-stage" hidden aria-label="Interactive 3D GLB model">
+          <canvas id="glb-canvas" class="glb-canvas"></canvas>
+          <div id="glb-pin-layer" class="glb-pin-layer"></div>
+
+          <div class="scene-caption">
+            <p class="caption-eyebrow">INTERACTIVE WEBGL · DETACHABLE ROOF GLB</p>
+            <h2 class="caption-title">Crown Penthouse 3D</h2>
+            <p class="caption-sub">
+              Drag to orbit, scroll to zoom, and lift the sculptural bronze roof to inspect the floorplan.
+            </p>
+          </div>
+
+          <!-- 3D Model Inspector Controls -->
+          <aside class="model-panel" aria-label="3D model controls">
+            <div class="panel-group">
+              <span class="panel-label">MODEL</span>
+              <div class="segmented">
+                <button type="button" class="seg-btn is-active" data-model="penthouse" id="btn-model-penthouse">
+                  Penthouse
+                </button>
+                <button type="button" class="seg-btn" data-model="tower" id="btn-model-tower">
+                  Tower
+                </button>
+              </div>
+            </div>
+
+            <div class="panel-group" id="roof-control-group">
+              <div class="panel-row">
+                <span class="panel-label">ROOF LIFT</span>
+                <span id="roof-lift-value" class="panel-value">0%</span>
+              </div>
+              <input
+                id="roof-lift-slider"
+                type="range"
+                min="0"
+                max="100"
+                value="0"
+                class="gold-slider"
+                aria-label="Detachable roof lift percentage"
+              />
+              <button type="button" id="btn-toggle-roof" class="panel-toggle-btn">
+                Detach Roof
+              </button>
+            </div>
+
+            <div class="panel-group">
+              <span class="panel-label">CAMERA</span>
+              <div class="cam-pills">
+                <button type="button" class="cam-pill" data-cam="hero">45° Hero</button>
+                <button type="button" class="cam-pill" data-cam="top">Top Plan</button>
+                <button type="button" class="cam-pill" data-cam="terrace">Terrace</button>
+                <button type="button" class="cam-pill" data-cam="reset">Reset</button>
+              </div>
+            </div>
+          </aside>
+        </section>
+
+        <!-- Bottom Floating Editorial Control Rail (Live 0–100% Day/Night Slider) -->
+        <div id="bottom-rail" class="bottom-rail">
+          <div class="mood-control" aria-label="Day and night lighting control">
+            <button id="btn-mood-day" class="mood-icon-btn" type="button" title="Golden Hour (0%)">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6">
+                <circle cx="12" cy="12" r="4.2" />
+                <path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6" stroke-linecap="round"/>
+              </svg>
+              <span>Golden</span>
+            </button>
+
+            <div class="slider-wrap">
+              <input
+                id="day-night-slider"
+                type="range"
+                min="0"
+                max="100"
+                value="0"
+                class="gold-slider"
+                aria-label="Live Day to Night blend"
+              />
+            </div>
+
+            <button id="btn-mood-night" class="mood-icon-btn" type="button" title="Twilight Night (100%)">
+              <span>Night</span>
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z" stroke-linejoin="round" />
+              </svg>
+            </button>
+
+            <span id="day-night-readout" class="mood-readout">0%</span>
+          </div>
+
+          <div class="rail-divider" aria-hidden="true"></div>
+
+          <div class="quick-rooms" id="quick-rooms">
+            <button type="button" class="rail-action-btn" id="btn-quick-rooms">
+              Explore Rooms
+            </button>
+          </div>
+        </div>
+      </main>
+
+      <!-- Curved 112° Room Viewer Modal (WebGL Cylinder Arc + UV Fix + Radial FOV Compass) -->
+      <div id="room-viewer" class="room-viewer" hidden role="dialog" aria-modal="true" aria-labelledby="rv-title">
+        <canvas id="rv-canvas" class="rv-canvas"></canvas>
+
+        <!-- Top HUD inside Room Viewer -->
+        <div class="rv-top">
+          <div class="rv-heading">
+            <p id="rv-eyebrow" class="caption-eyebrow">16MM WIDE · 112° CURVED PERSPECTIVE</p>
+            <h2 id="rv-title" class="rv-title">Grand Salon</h2>
+            <p id="rv-meta" class="rv-meta"></p>
+          </div>
+          <div class="rv-top-actions">
+            <button id="rv-book-btn" class="cta-btn cta-btn--sm" type="button">Inquire</button>
+            <button id="rv-close-btn" class="icon-close-btn" type="button" aria-label="Close room viewer">✕</button>
+          </div>
+        </div>
+
+        <!-- Radial FOV Compass HUD -->
+        <div class="fov-compass" aria-hidden="true">
+          <svg id="fov-compass-svg" viewBox="0 0 360 88" width="320" height="78">
+            <defs>
+              <linearGradient id="fovWedge" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#dfb982" stop-opacity="0.34" />
+                <stop offset="100%" stop-color="#dfb982" stop-opacity="0.02" />
+              </linearGradient>
+            </defs>
+            <g id="compass-dial"></g>
+            <path id="compass-wedge" fill="url(#fovWedge)" stroke="#dfb982" stroke-opacity="0.7" stroke-width="1" />
+            <line x1="180" y1="10" x2="180" y2="26" stroke="#dfb982" stroke-width="1.8" />
+          </svg>
+          <div class="compass-stats">
+            <span id="rv-heading-deg">0°</span>
+            <span class="sep">·</span>
+            <span id="rv-fov-deg">FOV 112°</span>
+            <span class="sep">·</span>
+            <span>16mm</span>
+          </div>
+        </div>
+
+        <!-- Room Description + Room Strip + Local Day/Night Sync -->
+        <div class="rv-bottom">
+          <p id="rv-desc" class="rv-desc"></p>
+          <div id="rv-room-strip" class="rv-room-strip" role="tablist" aria-label="Select room"></div>
+        </div>
+      </div>
+
+      <!-- Residence Preview Drawer (for mid-tower floor selections) -->
+      <aside id="residence-drawer" class="residence-drawer" hidden aria-label="Residence details">
+        <button id="rd-close-btn" class="icon-close-btn icon-close-btn--sm" type="button" aria-label="Close drawer">✕</button>
+        <p id="rd-floor" class="caption-eyebrow"></p>
+        <h3 id="rd-title" class="rd-title"></h3>
+        <div class="rd-specs">
+          <div><small>AREA</small><strong id="rd-area"></strong></div>
+          <div><small>OFFERING</small><strong id="rd-price"></strong></div>
+        </div>
+        <p id="rd-copy" class="rd-copy">
+          Direct private elevator landing, 11-foot floor-to-ceiling low-iron glazing, honed Roman travertine terraces, and bespoke champagne-bronze millwork throughout.
+        </p>
+        <div class="rd-actions">
+          <button id="rd-tour-ph" class="ghost-btn" type="button">Inspect Penthouse Layout</button>
+          <button id="rd-book-btn" class="cta-btn" type="button">Schedule Viewing</button>
+        </div>
+      </aside>
+
+      <!-- Private Viewing Booking Modal -->
+      <div id="booking-modal" class="booking-modal" hidden role="dialog" aria-modal="true" aria-labelledby="bm-title">
+        <div class="booking-backdrop" id="bm-backdrop"></div>
+        <div class="booking-dialog">
+          <button id="bm-close-btn" class="icon-close-btn" type="button" aria-label="Close booking modal">✕</button>
+
+          <div id="bm-form-state">
+            <p class="caption-eyebrow">PRIVATE CLIENT OFFICE</p>
+            <h2 id="bm-title" class="bm-title">Arrange a Private Viewing</h2>
+            <p class="bm-sub">
+              Experience The Sovereign Tower in person, by private aviation arrival, or via live guided 3D walkthrough.
+            </p>
+
+            <form id="booking-form" class="bm-form" novalidate>
+              <div class="field-row">
+                <label class="field">
+                  <span>Full Name</span>
+                  <input type="text" id="bf-name" name="name" placeholder="Amira Al-Mansoor" required />
+                </label>
+                <label class="field">
+                  <span>Email Address</span>
+                  <input type="email" id="bf-email" name="email" placeholder="amira@atelier.com" required />
+                </label>
+              </div>
+
+              <div class="field-row">
+                <label class="field">
+                  <span>Phone (Optional)</span>
+                  <input type="tel" id="bf-phone" name="phone" placeholder="+1 (305) 555-0194" />
+                </label>
+                <label class="field">
+                  <span>Preferred Date</span>
+                  <input type="date" id="bf-date" name="date" required />
+                </label>
+              </div>
+
+              <label class="field">
+                <span>Residence of Interest</span>
+                <select id="bf-residence" name="residence">
+                  <option value="Crown Sky Penthouse (Residence 42) — $28.5M">Crown Sky Penthouse · Res 42 — $28.5M</option>
+                  <option value="Horizon Full-Floor (Residence 36) — $13.5M">Horizon Full-Floor · Res 36 — $13.5M</option>
+                  <option value="Sky Duplex (Residence 28) — $9.2M">Sky Duplex · Res 28 — $9.2M</option>
+                  <option value="Gallery Floor (Residence 18) — $6.4M">Gallery Floor · Res 18 — $6.4M</option>
+                  <option value="Garden Terrace (Residence 08) — $4.8M">Garden Terrace · Res 08 — $4.8M</option>
+                </select>
+              </label>
+
+              <div class="field">
+                <span>Experience Format</span>
+                <div class="radio-pills">
+                  <label><input type="radio" name="format" value="In-Person Private Tour" checked /><span>In-Person</span></label>
+                  <label><input type="radio" name="format" value="Private Aviation Arrival" /><span>Aviation Arrival</span></label>
+                  <label><input type="radio" name="format" value="Live 3D Concierge" /><span>Live 3D</span></label>
+                </div>
+              </div>
+
+              <p id="bf-error" class="bf-error" role="alert" hidden></p>
+
+              <button type="submit" class="cta-btn cta-btn--full" id="bf-submit">
+                Confirm Private Request
+              </button>
+            </form>
+          </div>
+
+          <div id="bm-success-state" class="bm-success" hidden>
+            <div class="success-mark">✓</div>
+            <p class="caption-eyebrow">REQUEST RECEIVED</p>
+            <h2 class="bm-title">We Await Your Arrival</h2>
+            <p id="bm-success-copy" class="bm-sub"></p>
+            <p class="ref-code">REFERENCE <strong id="bm-ref-code">MSA-4209</strong></p>
+            <button type="button" id="bm-done-btn" class="cta-btn">Return to Tower</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </body>
+</html>
