@@ -1,0 +1,321 @@
+{
+  "aspectRatio": "16:9",
+  "renderResolution": [
+    1920,
+    1080
+  ],
+  "blenderVersion": "4.0.2",
+  "views": {
+    "tower": {
+      "camera": "Cam_Tower",
+      "focalMm": 32,
+      "hotspots": {
+        "arrival": {
+          "x": 45.69,
+          "y": 76.08,
+          "in_frame": true,
+          "label": "Grand Arrival Court",
+          "floor": "Podium \u00b7 L01",
+          "area": "14,200 sq ft",
+          "price": "Private Concierge"
+        },
+        "garden": {
+          "x": 43.35,
+          "y": 66.31,
+          "in_frame": true,
+          "label": "Garden Terrace Suite",
+          "floor": "Residence 08",
+          "area": "3,480 sq ft",
+          "price": "$4.8M"
+        },
+        "atelier": {
+          "x": 51.35,
+          "y": 59.85,
+          "in_frame": true,
+          "label": "Gallery Floor Residence",
+          "floor": "Residence 18",
+          "area": "4,120 sq ft",
+          "price": "$6.4M"
+        },
+        "sky": {
+          "x": 44.07,
+          "y": 50.16,
+          "in_frame": true,
+          "label": "Sky Duplex Residence",
+          "floor": "Residence 28",
+          "area": "5,260 sq ft",
+          "price": "$9.2M"
+        },
+        "panorama": {
+          "x": 51.17,
+          "y": 33.74,
+          "in_frame": true,
+          "label": "Horizon Full-Floor",
+          "floor": "Residence 36",
+          "area": "6,180 sq ft",
+          "price": "$13.5M"
+        },
+        "penthouse": {
+          "x": 47.86,
+          "y": 25.69,
+          "in_frame": true,
+          "label": "Crown Sky Penthouse",
+          "floor": "Residence 42",
+          "area": "8,940 sq ft",
+          "price": "$28.5M"
+        }
+      }
+    },
+    "arrival": {
+      "camera": "Cam_Arrival",
+      "focalMm": 24,
+      "hotspots": {
+        "lobby": {
+          "x": 48.57,
+          "y": 58.79,
+          "in_frame": true,
+          "label": "Grand Lobby Entrance",
+          "floor": "Level 01 \u00b7 Concierge",
+          "area": "14,200 sq ft",
+          "price": "24/7 Valet & Security"
+        }
+      }
+    },
+    "cutaway": {
+      "camera": "Cam_Cutaway45",
+      "focalMm": 38,
+      "hotspots": {
+        "living": {
+          "x": 39.13,
+          "y": 59.18,
+          "in_frame": true,
+          "label": "Grand Salon",
+          "meta": "1,840 sq ft \u00b7 South-West Corner \u00b7 16mm Wide"
+        },
+        "kitchen": {
+          "x": 45.49,
+          "y": 42.1,
+          "in_frame": true,
+          "label": "Chef's Atelier & Dining",
+          "meta": "1,420 sq ft \u00b7 Monolithic Marble \u00b7 16mm Wide"
+        },
+        "primary": {
+          "x": 60.2,
+          "y": 36.97,
+          "in_frame": true,
+          "label": "Primary Sanctuary",
+          "meta": "1,180 sq ft \u00b7 East Skyline Wing \u00b7 16mm Wide"
+        },
+        "bath": {
+          "x": 54.06,
+          "y": 32.01,
+          "in_frame": true,
+          "label": "Travertine Spa Bath",
+          "meta": "640 sq ft \u00b7 Private Wellness \u00b7 16mm Wide"
+        },
+        "study": {
+          "x": 30.99,
+          "y": 53.15,
+          "in_frame": true,
+          "label": "Private Library & Study",
+          "meta": "520 sq ft \u00b7 Quiet NW Retreat \u00b7 16mm Wide"
+        },
+        "terrace": {
+          "x": 59.55,
+          "y": 55.93,
+          "in_frame": true,
+          "label": "Infinity Sky Terrace",
+          "meta": "1,340 sq ft \u00b7 Cantilevered Deck \u00b7 16mm Wide"
+        }
+      }
+    },
+    "floorplan": {
+      "camera": "Cam_TopDown90",
+      "projection": "orthographic",
+      "hotspots": {
+        "living": {
+          "x": 27.05,
+          "y": 48.83,
+          "in_frame": true,
+          "label": "Grand Salon",
+          "meta": "1,840 sq ft \u00b7 South-West Corner \u00b7 16mm Wide"
+        },
+        "kitchen": {
+          "x": 51.97,
+          "y": 26.1,
+          "in_frame": true,
+          "label": "Chef's Atelier & Dining",
+          "meta": "1,420 sq ft \u00b7 Monolithic Marble \u00b7 16mm Wide"
+        },
+        "primary": {
+          "x": 78.2,
+          "y": 45.34,
+          "in_frame": true,
+          "label": "Primary Sanctuary",
+          "meta": "1,180 sq ft \u00b7 East Skyline Wing \u00b7 16mm Wide"
+        },
+        "bath": {
+          "x": 78.2,
+          "y": 18.52,
+          "in_frame": true,
+          "label": "Travertine Spa Bath",
+          "meta": "640 sq ft \u00b7 Private Wellness \u00b7 16mm Wide"
+        },
+        "study": {
+          "x": 23.77,
+          "y": 20.86,
+          "in_frame": true,
+          "label": "Private Library & Study",
+          "meta": "520 sq ft \u00b7 Quiet NW Retreat \u00b7 16mm Wide"
+        },
+        "terrace": {
+          "x": 52.62,
+          "y": 80.89,
+          "in_frame": true,
+          "label": "Infinity Sky Terrace",
+          "meta": "1,340 sq ft \u00b7 Cantilevered Deck \u00b7 16mm Wide"
+        }
+      }
+    }
+  },
+  "rooms": {
+    "living": {
+      "id": "living",
+      "label": "Grand Salon",
+      "meta": "1,840 sq ft \u00b7 South-West Corner \u00b7 16mm Wide",
+      "description": "Double-aspect panoramic lounge anchored by a honed Nero Marquina hearth, sculptural boucle seating, and seamless glass pocket doors to the infinity terrace.",
+      "focalMm": 16,
+      "hfovDeg": 96.7,
+      "pinWorld": [
+        -7.0,
+        -0.3,
+        1.35
+      ],
+      "cameraLocation": [
+        -2.4,
+        -2.5,
+        1.65
+      ],
+      "cameraTarget": [
+        -9.5,
+        0.8,
+        1.45
+      ]
+    },
+    "kitchen": {
+      "id": "kitchen",
+      "label": "Chef's Atelier & Dining",
+      "meta": "1,420 sq ft \u00b7 Monolithic Marble \u00b7 16mm Wide",
+      "description": "Smoked walnut cabinetry frames a 4.6m cantilevered Nero Marquina island beneath linear brushed-brass illumination, flowing directly into a 10-seat gallery dining salon.",
+      "focalMm": 16,
+      "hfovDeg": 96.7,
+      "pinWorld": [
+        0.6,
+        3.6,
+        1.45
+      ],
+      "cameraLocation": [
+        -2.2,
+        -1.6,
+        1.72
+      ],
+      "cameraTarget": [
+        1.6,
+        5.2,
+        1.35
+      ]
+    },
+    "primary": {
+      "id": "primary",
+      "label": "Primary Sanctuary",
+      "meta": "1,180 sq ft \u00b7 East Skyline Wing \u00b7 16mm Wide",
+      "description": "Serene oak-floored corner suite with custom walnut headboard paneling, warm alabaster bedside lighting, and uninterrupted sunrise horizons.",
+      "focalMm": 16,
+      "hfovDeg": 96.7,
+      "pinWorld": [
+        8.6,
+        0.3,
+        1.25
+      ],
+      "cameraLocation": [
+        5.9,
+        -2.6,
+        1.62
+      ],
+      "cameraTarget": [
+        9.8,
+        1.4,
+        1.25
+      ]
+    },
+    "bath": {
+      "id": "bath",
+      "label": "Travertine Spa Bath",
+      "meta": "640 sq ft \u00b7 Private Wellness \u00b7 16mm Wide",
+      "description": "Sculpted freestanding Calacatta soaking tub, floating double travertine vanity with halo backlighting, and frameless rain shower suite.",
+      "focalMm": 16,
+      "hfovDeg": 96.7,
+      "pinWorld": [
+        8.6,
+        4.9,
+        1.25
+      ],
+      "cameraLocation": [
+        6.0,
+        2.6,
+        1.65
+      ],
+      "cameraTarget": [
+        9.8,
+        5.6,
+        1.25
+      ]
+    },
+    "study": {
+      "id": "study",
+      "label": "Private Library & Study",
+      "meta": "520 sq ft \u00b7 Quiet NW Retreat \u00b7 16mm Wide",
+      "description": "Floor-to-ceiling smoked walnut millwork and a cantilevered obsidian marble desk curated for quiet focus and private meetings.",
+      "focalMm": 16,
+      "hfovDeg": 96.7,
+      "pinWorld": [
+        -8.0,
+        4.5,
+        1.35
+      ],
+      "cameraLocation": [
+        -4.8,
+        2.3,
+        1.62
+      ],
+      "cameraTarget": [
+        -9.2,
+        5.8,
+        1.35
+      ]
+    },
+    "terrace": {
+      "id": "terrace",
+      "label": "Infinity Sky Terrace",
+      "meta": "1,340 sq ft \u00b7 Cantilevered Deck \u00b7 16mm Wide",
+      "description": "Full-width elevated basalt terrace pairing a cantilevered infinity plunge pool with a sunken bronze fire lounge and mature olive planters.",
+      "focalMm": 16,
+      "hfovDeg": 96.7,
+      "pinWorld": [
+        0.8,
+        -5.8,
+        1.15
+      ],
+      "cameraLocation": [
+        -9.6,
+        -5.5,
+        1.72
+      ],
+      "cameraTarget": [
+        6.8,
+        -5.9,
+        1.05
+      ]
+    }
+  }
+}
